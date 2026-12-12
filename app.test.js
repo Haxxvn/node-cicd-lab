@@ -33,3 +33,40 @@ test('Student semester should be correct', () => {
     const result = getStudentInfo(student);
     assert.strictEqual(result.semester, 6);
 });
+
+const { getGrade } = require('./app');
+
+// Grade A
+test('Marks 85 should return A', () => {
+    assert.strictEqual(getGrade(85), 'A');
+});
+
+// Grade B
+test('Marks 75 should return B', () => {
+    assert.strictEqual(getGrade(75), 'B');
+});
+
+// Grade C
+test('Marks 65 should return C', () => {
+    assert.strictEqual(getGrade(65), 'C');
+});
+
+// Grade D
+test('Marks 55 should return D', () => {
+    assert.strictEqual(getGrade(55), 'D');
+});
+
+// Grade F
+test('Marks 40 should return F', () => {
+    assert.strictEqual(getGrade(40), 'F');
+});
+
+// Boundary Test 1
+test('Marks 80 should return A', () => {
+    assert.strictEqual(getGrade(80), 'A');
+});
+
+// Boundary Test 2
+test('Marks 79 should return B', () => {
+    assert.strictEqual(getGrade(79), 'B');
+});
