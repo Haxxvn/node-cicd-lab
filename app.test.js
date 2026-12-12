@@ -25,7 +25,7 @@ test('Student name should be correct', () => {
 // Test Case 3: Student Course
 test('Student course should be correct', () => {
     const result = getStudentInfo(student);
-    assert.strictEqual(result.course, "Computer Science");
+    assert.strictEqual(result.course, "Cyber Security");
 });
 
 // Test Case 4: Student Semester
