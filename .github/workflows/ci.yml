@@ -10,8 +10,12 @@ on:
 
 jobs:
   build:
-    name: Build and Test Application
+    name: Build and Test (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [20, 22]
 
     steps:
       - name: Checkout Repository
@@ -20,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
 
       - name: Install Dependencies
         run: npm install
@@ -32,6 +36,7 @@ jobs:
         run: npm run build
 
       - name: Upload Build Artifact
+        if: matrix.node-version == 22
         uses: actions/upload-artifact@v4
         with:
           name: node-cicd-release
@@ -61,5 +66,4 @@ jobs:
 
       - name: Start Deployed Application
         working-directory: deployment
-        run: |
-          node app.js
+        run: node app.js
