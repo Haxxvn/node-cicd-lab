@@ -1,4 +1,3 @@
-
 name: Node.js CI CD Pipeline
 
 
@@ -76,6 +75,13 @@ jobs:
       - name: Start Deployed Application
         working-directory: deployment
         run: node app.js
+
+      
+      - name: Smoke Test Deployed Application
+        working-directory: deployment
+        run: |
+          node app.js | grep "Application executed successfully!"
+
 
       - name: Display Deployment Environment
         run: echo "Deploying to ${{ env.APP_ENV }} environment"
