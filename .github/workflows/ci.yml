@@ -1,12 +1,19 @@
 
 name: Node.js CI CD Pipeline
 
+
 on:
   push:
     branches: [main]
 
   pull_request:
     branches: [main]
+
+  workflow_dispatch:
+
+env:
+  APP_ENV: staging
+
 
 jobs:
   build:
@@ -43,6 +50,7 @@ jobs:
           path: dist/
           retention-days: 7
 
+  
   deploy:
     name: Deploy Application
     runs-on: ubuntu-latest
@@ -67,3 +75,6 @@ jobs:
       - name: Start Deployed Application
         working-directory: deployment
         run: node app.js
+
+      - name: Display Deployment Environment
+        run: echo "Deploying to ${{ env.APP_ENV }} environment"
