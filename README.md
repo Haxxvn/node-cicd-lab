@@ -1,4 +1,3 @@
-
 # Node.js CI/CD Lab
 
 ## Project Description
@@ -27,3 +26,6 @@ npm run build
 ## CI/CD Pipeline
 The GitHub Actions pipeline automatically tests, builds,
 and deploys the application when changes are pushed.
+
+## Pipeline Notes
+Npm dependency caching is enabled in GitHub Actions.
