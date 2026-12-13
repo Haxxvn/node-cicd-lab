@@ -6,7 +6,7 @@ const { getStudentInfo } = require('./app');
 const student = {
     id: 102,
     name: "Sara Khan",
-    course: "Computer Science",
+    course: "Cyber Security",
     semester: 6
 };
 
