@@ -1,7 +1,7 @@
 const student = {
     id: 102,
     name: "HASSAN ALI",
-    course: "Computer Science",
+    course: "Cyber Security",
     semester: 6
 };
 
